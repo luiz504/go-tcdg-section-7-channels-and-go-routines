@@ -3,9 +3,12 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"time"
 )
 
 func checkLink(link string) {
+	fmt.Println("Started Check for 👀👀👀", link)
+	time.Sleep(1 * time.Second)
 	_, err := http.Get(link)
 	if err != nil {
 		fmt.Println(err)
@@ -19,14 +22,14 @@ func main() {
 	links := []string{
 		"https://www.google.com",
 		"https://www.facebook.com",
-		"https://www.amazon.com",
+		"https://www.amazon222.com",
 		"https://www.youtube.com",
 		"https://www.reddit.com",
 		"https://www.twitter.com",
 		"https://www.github.com",
 		"https://www.linkedin.com",
 	}
-
+	//Sequential execution => wait till finished `checkLink` function then continue the loop
 	for _, link := range links {
 		checkLink(link)
 	}
