@@ -10,3 +10,15 @@ The goal of this project is to create a kinda of health check on some popular we
 
 * The default behavior of the `for` loop calling the `http.Get`, is like the awaited behavior in JS/TS, even in the for loop,
 it will wait for the response, and then continue the loop.
+
+* When compiled the code, we have by default a Main Go Routine, that executes our code sequentially like:
+![alt text](image.png)
+<small> When the http.get is running, it blocks the main routine that locks the execution of the program, and the main routine will continue only when the http.get is finished.</small>
+
+**Go Routine process/exploration first impressions:**
+
+* The `go` keyword seems very strait forward, but till now it didn't click lets write down some notes:
+  * The main routine, reach a `go` keyword, apparently starts its execution and if it reaches a blocking call, it will get back to the main routine, to it runs the next line.
+    * When it gets back the the blocked call?
+    * It doesn't fell like a Promise.All from JS/TS.
+* initial effects: my prints were gone, not printing anything in the terminal.

@@ -30,7 +30,12 @@ func main() {
 		"https://www.linkedin.com",
 	}
 	//Sequential execution => wait till finished `checkLink` function then continue the loop
+	// for _, link := range links {
+	// 	checkLink(link)
+	// }
+
+	//Concurrent execution => run `checkLink` function concurrently
 	for _, link := range links {
-		checkLink(link)
+		go checkLink(link)
 	}
 }
