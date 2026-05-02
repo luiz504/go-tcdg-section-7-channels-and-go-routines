@@ -18,6 +18,19 @@ func checkLink(link string) {
 	fmt.Println(link, "is up ✅")
 }
 
+func checkLinkWithChannel(link string, c chan string) {
+	c <- "Started Check for 👀👀" + link
+	time.Sleep(1 * time.Second)
+
+	_, err := http.Get(link)
+	if err != nil {
+		c <- link + " might be down 😭"
+		return
+	}
+
+	c <- link + " is up ✅"
+}
+
 func main() {
 	links := []string{
 		"https://www.google.com",
@@ -29,13 +42,18 @@ func main() {
 		"https://www.github.com",
 		"https://www.linkedin.com",
 	}
+
 	//Sequential execution => wait till finished `checkLink` function then continue the loop
 	// for _, link := range links {
 	// 	checkLink(link)
 	// }
 
+	c := make(chan string)
+
 	//Concurrent execution => run `checkLink` function concurrently
 	for _, link := range links {
-		go checkLink(link)
+		go checkLinkWithChannel(link, c)
 	}
+
+	fmt.Println(<-c)
 }

@@ -27,3 +27,6 @@ it will wait for the response, and then continue the loop.
 pointing them to run in different cores.
 * Channels are the way to communicate between goroutines, and they are the way to synchronize goroutines.
 * Channels are typed, and it cannot change on the fly.
+* The behavior of not printing anything in the terminal, was caused by the fact of the main routine, ran the `for` loop,
+spawned the goroutines, but it didn't wait for the goroutines to finish, then it reached the end of code and exited.
+* Implementing the current channel, it apparently exited after the first channel message received, lets try to fix it, on the next class.
