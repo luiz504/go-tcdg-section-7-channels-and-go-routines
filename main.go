@@ -19,7 +19,7 @@ func checkLink(link string) {
 }
 
 func checkLinkWithChannel(link string, c chan string) {
-	c <- "Started Check for 👀👀" + link
+	fmt.Println("Started Check for 👀👀👀", link)
 	time.Sleep(1 * time.Second)
 
 	_, err := http.Get(link)
@@ -53,7 +53,12 @@ func main() {
 	//Concurrent execution => run `checkLink` function concurrently
 	for _, link := range links {
 		go checkLinkWithChannel(link, c)
+		// fmt.Println(<-c)
+		// fmt.Println(<-c)
+	}
+	//Dummy way to wait for the goroutines to finish
+	for range links {
+		fmt.Println(<-c)
 	}
 
-	fmt.Println(<-c)
 }

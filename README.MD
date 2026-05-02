@@ -30,3 +30,5 @@ pointing them to run in different cores.
 * The behavior of not printing anything in the terminal, was caused by the fact of the main routine, ran the `for` loop,
 spawned the goroutines, but it didn't wait for the goroutines to finish, then it reached the end of code and exited.
 * Implementing the current channel, it apparently exited after the first channel message received, lets try to fix it, on the next class.
+* One dummy way to make the main routine wait all the children goroutines is spawning the same length of children routines with channel blocking listeners,
+but it is not a the better way, lets find out on the next class.
