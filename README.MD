@@ -22,3 +22,6 @@ it will wait for the response, and then continue the loop.
     * When it gets back the the blocked call?
     * It doesn't fell like a Promise.All from JS/TS.
 * initial effects: my prints were gone, not printing anything in the terminal.
+* Apparently, by default, `go` runs in a single core, and the scheduler manages the goroutines, concurrency wise.
+* And it apparently can runs in parallel too, when enabling some configurations to run in multiple cores, and them the scheduler can manage the goroutines to run in parallel
+pointing them to run in different cores.
