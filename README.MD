@@ -25,3 +25,5 @@ it will wait for the response, and then continue the loop.
 * Apparently, by default, `go` runs in a single core, and the scheduler manages the goroutines, concurrency wise.
 * And it apparently can runs in parallel too, when enabling some configurations to run in multiple cores, and them the scheduler can manage the goroutines to run in parallel
 pointing them to run in different cores.
+* Channels are the way to communicate between goroutines, and they are the way to synchronize goroutines.
+* Channels are typed, and it cannot change on the fly.
