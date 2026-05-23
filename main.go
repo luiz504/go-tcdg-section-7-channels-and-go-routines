@@ -11,22 +11,7 @@ type Message struct {
 	Status string
 }
 
-func checkLink(link string) {
-	fmt.Println("Started Check for 👀👀👀", link)
-	time.Sleep(1 * time.Second)
-	_, err := http.Get(link)
-	if err != nil {
-		fmt.Println(err)
-		fmt.Println(link, "might be down 😭")
-		return
-	}
-	fmt.Println(link, "is up ✅")
-}
-
 func checkLinkWithChannel(link string, c chan string) {
-	fmt.Println("Started Check for 👀👀👀", link)
-	time.Sleep(1 * time.Second)
-
 	_, err := http.Get(link)
 	if err != nil {
 		c <- link + " might be down 😭"
@@ -65,14 +50,18 @@ func main() {
 
 	// c := make(chan string)
 
-	// //Concurrent execution => run `checkLink` function concurrently
+	// // //Concurrent execution => run `checkLink` function concurrently
 	// for _, link := range links {
 	// 	go checkLinkWithChannel(link, c)
 	// 	// fmt.Println(<-c)
 	// }
-	// //Dummy way to wait for the goroutines to finish
-	// for range links {
-	// 	fmt.Println(<-c)
+
+	// for l := range c {
+	// 	fmt.Println(l)
+	// 	go func() {
+	// 		time.Sleep(5 * time.Second)
+	// 		checkLinkWithChannel(l, c)
+	// 	}()
 	// }
 
 	mc := make(chan Message)
@@ -82,7 +71,7 @@ func main() {
 	}
 
 	for m := range mc {
-		fmt.Println(m.Link)
+		fmt.Println("Link", m.Link, "| Status:", m.Status)
 
 		go func() {
 			time.Sleep(5 * time.Second)
