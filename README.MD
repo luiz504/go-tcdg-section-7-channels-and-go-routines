@@ -32,3 +32,9 @@ spawned the goroutines, but it didn't wait for the goroutines to finish, then it
 * Implementing the current channel, it apparently exited after the first channel message received, lets try to fix it, on the next class.
 * One dummy way to make the main routine wait all the children goroutines is spawning the same length of children routines with channel blocking listeners,
 but it is not a the better way, lets find out on the next class.
+
+--
+
+App evolution - instead of calling the address one time, we will call it multiple times, to keep checking its status.
+
+* the `for` approach is even worse, they have the `for {}` loop, just run till the end of times :)
