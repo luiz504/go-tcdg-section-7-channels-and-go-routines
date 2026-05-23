@@ -14,21 +14,26 @@ type Message struct {
 func checkLinkWithChannel(link string, c chan string) {
 	_, err := http.Get(link)
 	if err != nil {
-		c <- link + " might be down 😭"
+		fmt.Println(link, "might be down 😭")
+		c <- link
 		return
 	}
-
-	c <- link + " is up ✅"
+	fmt.Println(link, "is up ✅")
+	c <- link
 }
 
 func checkLinkWithChannelMessage(link string, c chan Message) {
 	_, err := http.Get(link)
 	if err != nil {
-		c <- Message{Link: link, Status: "might be down 😭"}
+		m := Message{Link: link, Status: "might be down 😭"}
+		fmt.Println("Link", m.Link, "| Status:", m.Status)
+
+		c <- m
 		return
 	}
-
-	c <- Message{Link: link, Status: "is up ✅"}
+	m := Message{Link: link, Status: "is up ✅"}
+	fmt.Println("Link", m.Link, "| Status:", m.Status)
+	c <- m
 }
 
 func main() {
@@ -53,11 +58,9 @@ func main() {
 	// // //Concurrent execution => run `checkLink` function concurrently
 	// for _, link := range links {
 	// 	go checkLinkWithChannel(link, c)
-	// 	// fmt.Println(<-c)
 	// }
 
 	// for l := range c {
-	// 	fmt.Println(l)
 	// 	go func() {
 	// 		time.Sleep(5 * time.Second)
 	// 		checkLinkWithChannel(l, c)
@@ -71,12 +74,10 @@ func main() {
 	}
 
 	for m := range mc {
-		fmt.Println("Link", m.Link, "| Status:", m.Status)
-
-		go func() {
+		go func(msg Message) {
 			time.Sleep(5 * time.Second)
-			checkLinkWithChannelMessage(m.Link, mc)
-		}()
+			checkLinkWithChannelMessage(msg.Link, mc)
+		}(m)
 	}
 
 }

@@ -43,3 +43,6 @@ App evolution - instead of calling the address one time, we will call it multipl
 
 * Wired behavior, the recall loop behaves differently when the channel has transit a string or a struct, the struct one
 seems logic, but the string one kinda stacks the messages on subsequent calls.
+⚠️ Go Gotcha: Loop Variable Capture
+Problem: Goroutines using loop variables via closures point to the same memory address, causing them to read the wrong (often final) value as the loop races ahead.
+Fix: Pass the variable as an explicit argument to the literal function to copy its value at that exact moment.
