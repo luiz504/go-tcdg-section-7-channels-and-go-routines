@@ -37,9 +37,6 @@ func checkLinkWithChannel(link string, c chan string) {
 }
 
 func checkLinkWithChannelMessage(link string, c chan Message) {
-	fmt.Println("Started Check for 👀👀👀", link)
-	time.Sleep(1 * time.Second)
-
 	_, err := http.Get(link)
 	if err != nil {
 		c <- Message{Link: link, Status: "might be down 😭"}
@@ -86,7 +83,11 @@ func main() {
 
 	for m := range mc {
 		fmt.Println(m.Link)
-		go checkLinkWithChannelMessage(m.Link, mc)
+
+		go func() {
+			time.Sleep(5 * time.Second)
+			checkLinkWithChannelMessage(m.Link, mc)
+		}()
 	}
 
 }

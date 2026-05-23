@@ -38,3 +38,5 @@ but it is not a the better way, lets find out on the next class.
 App evolution - instead of calling the address one time, we will call it multiple times, to keep checking its status.
 
 * the `for` approach is even worse, they have the `for {}` loop, just run till the end of times :)
+* The for loop is the way to go, seems hacky, but is the Go way to do it apparently.
+* The the Anonymous function here seems to be called Literal function. (some other languages call it Lambda function)
