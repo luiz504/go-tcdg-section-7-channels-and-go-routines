@@ -84,9 +84,9 @@ func main() {
 		go checkLinkWithChannelMessage(link, mc)
 	}
 
-	for message := range mc {
-		fmt.Println(message.Link)
-		go checkLinkWithChannelMessage(message.Link, mc)
+	for m := range mc {
+		fmt.Println(m.Link)
+		go checkLinkWithChannelMessage(m.Link, mc)
 	}
 
 }
